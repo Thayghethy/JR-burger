@@ -3,95 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <meta name="description" content="Monte e finalize seu pedido na JR Burger. Site de demonstração: nenhum pedido é enviado de verdade.">
+    <meta name="theme-color" content="#fce410">
+    <title>Meu pedido | JR Burger - Demonstração</title>
+    <link rel="icon" href="images/logo_only.png">
     <link rel="stylesheet" href="estilos/style.css">
-    <link rel="stylesheet" href="estilos/style_order.css">
-    <title>JR Burguer:: Pedidos</title>
 </head>
 <body>
-    <header>
-        <div id="logomenu">
-            <img id="logo_menu" src="images/logo_cabecalho.png" alt="logoJRBurger">
-            <span id="close" class="material-symbols-outlined" onclick="clickMenu()">
-                close
-                </span>
-            <span id="burger" class="material-symbols-outlined" onclick="clickMenu()">
-            menu
-            </span>
+    <div class="aviso-demo" role="note">
+        <strong>Site de demonstração</strong> · Todos os dados são fictícios e nenhum pedido é enviado de verdade.
+    </div>
+
+    <header class="topo">
+        <div class="container topo-conteudo">
+            <a href="index.html" class="logo" aria-label="JR Burger - página inicial">
+                <img src="images/logo_cabecalho.png" alt="JR Burger Delivery" width="302" height="118">
+            </a>
+            <nav id="menu" class="menu" aria-label="Navegação principal">
+                <a href="index.html">Início</a>
+                <a href="cardapio.html">Cardápio</a>
+                <a href="contatos.html">Contato</a>
+                <a href="pedidos.html" class="menu-pedido">Meu pedido <span class="contador" data-contador-carrinho hidden>0</span></a>
+            </nav>
+            <a href="pedidos.html" class="carrinho-mobile" aria-label="Meu pedido">
+                <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM7.2 14h9.9c.8 0 1.4-.4 1.8-1.1L22 6H5.2L4.3 4H1v2h2l3.6 7.6L5.2 16c-.7 1.3.3 3 1.8 3h12v-2H7l1.1-2h-.9Z"/></svg>
+                <span class="contador" data-contador-carrinho hidden>0</span>
+            </a>
+            <button type="button" id="menuBtn" class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+                <span></span><span></span><span></span>
+            </button>
         </div>
-        <menu id="menu">
-            <ul>
-                <li><a href="index.html" target="_self">HOME</a></li>
-                <li><a href="cardapio.html" target="_self">CARDÁPIO</a></li>
-                <li><a href="contatos.html" target="_self">CONTATO</a></li>
-                <li><a href="pedidos.html" target="_self">FAÇA SEU PEDIDO</a></li>
-            </ul>
-        </menu>
     </header>
-        <h1>Faça seu pedido!</h1>
-        <section class="menu">
-            <form id="pedido-form" action="processar_pedido.php" method="POST">
-                <div class="item-pedido">
-                    <img src="images/icon_burger/smash_salad_icon.png" alt="Sanduíche">
-                    <h3>Smash Salad</h3>
-                    <p>Preço: R$19,90</p>
-                    <label for="quantidade-1">Quantidade:</label>
-                    <input type="number" id="quantidade-1" name="quantidade-1" min="0" value="0">
-                </div>
-    
-                <div class="item-pedido">
-                    <img src="images/icon_burger/smash_duplo_icon.png" alt="Sanduíche">
-                    <h3>Smash Duplo JR</h3>
-                    <p>Preço: R$25,99</p>
-                    <label for="quantidade-2">Quantidade:</label>
-                    <input type="number" id="quantidade-2" name="quantidade-2" min="0" value="0">
-                </div>
-    
-                <button type="submit">Finalizar Pedido</button>
-            </form>
-        </section>
+
     <main>
-      <footer>
-        <a href="https://www.facebook.com/thayghethy.souzadossantos.5" target="_blank">Thayghethy Souza </a><p> - 2024 - Todos os direitos reservados</p>
-      </footer>
+        <section class="secao container">
+            <h1 class="titulo-pagina">Meu pedido</h1>
+
+            <div class="confirmacao" id="confirmacao" hidden tabindex="-1">
+                <h2>Pedido <span id="confNumero"></span> confirmado!</h2>
+                <p>Obrigado, <strong id="confNome"></strong>! Seu pedido de <strong id="confTotal"></strong> foi recebido e deve chegar em <span data-loja="tempoEntrega"></span>.</p>
+                <p class="nota">Simulação: nenhum pedido foi enviado. Acompanhe o status abaixo.</p>
+            </div>
+
+            <div class="pedido-grade" id="areaPedido">
+                <div class="cartao-info">
+                    <h2>Itens</h2>
+                    <div id="vazio" class="vazio" hidden>
+                        <p>Seu pedido está vazio.</p>
+                        <a href="cardapio.html" class="btn">Ver cardápio</a>
+                    </div>
+                    <ul class="itens" id="itens"></ul>
+                    <dl class="resumo" id="resumo">
+                        <div><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+                        <div><dt>Taxa de entrega</dt><dd id="taxa"></dd></div>
+                        <div class="total"><dt>Total</dt><dd id="total"></dd></div>
+                    </dl>
+                    <a href="cardapio.html" class="link-mais">+ Adicionar mais itens</a>
+                </div>
+
+                <form class="cartao-info formulario" id="formPedido" novalidate>
+                    <div class="form-topo">
+                        <h2>Entrega e pagamento</h2>
+                        <button type="button" class="btn-link" id="dadosTeste">Preencher com dados de teste</button>
+                    </div>
+                    <label>Nome <input type="text" name="nome" required autocomplete="name"></label>
+                    <label>Telefone <input type="tel" name="telefone" required placeholder="(41) 90000-0000" autocomplete="tel"></label>
+                    <label>Endereço <input type="text" name="endereco" required placeholder="Rua e número" autocomplete="street-address"></label>
+                    <div class="linha-dupla">
+                        <label>Bairro <input type="text" name="bairro" required></label>
+                        <label>Complemento <input type="text" name="complemento"></label>
+                    </div>
+                    <fieldset>
+                        <legend>Pagamento na entrega</legend>
+                        <label class="opcao"><input type="radio" name="pagamento" value="Pix" required checked> Pix</label>
+                        <label class="opcao"><input type="radio" name="pagamento" value="Cartão"> Cartão (crédito ou débito)</label>
+                        <label class="opcao"><input type="radio" name="pagamento" value="Dinheiro"> Dinheiro</label>
+                    </fieldset>
+                    <label id="campoTroco" hidden>Troco para quanto? <input type="text" name="troco" placeholder="Ex.: R$ 100,00"></label>
+                    <label>Observações <textarea name="obs" rows="3" placeholder="Ex.: sem cebola"></textarea></label>
+                    <button type="submit" class="btn btn-grande" id="finalizar">Finalizar pedido</button>
+                </form>
+            </div>
+
+            <section class="historico" id="historico" hidden>
+                <h2>Meus pedidos</h2>
+                <p class="nota">O status avança sozinho para demonstrar o acompanhamento.</p>
+                <ul id="listaPedidos"></ul>
+                <button type="button" class="btn-link" id="limparHistorico">Limpar histórico</button>
+            </section>
+        </section>
     </main>
-    <script>
-      function clickMenu() {
-    var menu = document.getElementById('menu');
-    var burgerIcon = document.getElementById('burger');
-    var closeIcon = document.getElementById('close');
-    
-    menu.classList.toggle('open');
 
-    if (menu.classList.contains('open')) {
-        burgerIcon.style.display = 'none';
-        closeIcon.style.display = 'block';
-    } else {
-        burgerIcon.style.display = 'block';
-        closeIcon.style.display = 'none';
-    }
-}
-document.getElementById("pedido-form").addEventListener("submit", function(event) {
-    // Verificar se há itens no pedido
-    let total = 0;
-    const quantidade1 = parseInt(document.getElementById("quantidade-1").value);
-    const quantidade2 = parseInt(document.getElementById("quantidade-2").value);
-    
-    if (quantidade1 > 0) {
-        total += quantidade1 * 19.90; // Preço do Sanduíche X
-    }
-    
-    if (quantidade2 > 0) {
-        total += quantidade2 * 25.99; // Preço do Sanduíche Y
-    }
+    <footer class="rodape">
+        <div class="container rodape-conteudo">
+            <img src="images/logo_cabecalho.png" alt="JR Burger Delivery" width="151" height="59" class="rodape-logo">
+            <div>
+                <p data-loja="endereco"></p>
+                <p><span data-loja="telefone"></span> · <span data-loja="email"></span></p>
+            </div>
+            <div class="redes">
+                <a href="#" data-demo aria-label="Instagram (fictício)"><img src="images/Instagram-Icon.png" alt="" width="40" height="40"></a>
+                <a href="#" data-demo aria-label="WhatsApp (fictício)"><img src="images/whats_icon.png" alt="" width="40" height="40"></a>
+                <a href="#" data-demo aria-label="iFood (fictício)"><img src="images/ifood_icon.png" alt="" width="40" height="40"></a>
+            </div>
+        </div>
+        <p class="rodape-credito">
+            Site de demonstração com dados fictícios · Desenvolvido por
+            <a href="https://github.com/Thayghethy" target="_blank" rel="noopener noreferrer">Thayghethy Souza</a>
+        </p>
+    </footer>
 
-    // Se nenhum item foi selecionado, bloquear envio
-    if (total === 0) {
-        event.preventDefault();
-        alert("Por favor, adicione algum item ao pedido!");
-    }
-});
-
-    </script>
+    <script src="js/dados.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/pedidos.js"></script>
 </body>
 </html>
