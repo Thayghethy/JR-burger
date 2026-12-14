@@ -3,85 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <meta name="description" content="JR Burger: smash burgers artesanais com pedido online. Site de demonstração com dados fictícios.">
+    <meta name="theme-color" content="#fce410">
+    <title>JR Burger | Smash burgers - Demonstração</title>
+    <link rel="icon" href="images/logo_only.png">
     <link rel="stylesheet" href="estilos/style.css">
-    <title>JR Burguer</title>
 </head>
 <body>
-    <header>
-        <div id="logomenu">
-            <img id="logo_menu" src="images/logo_cabecalho.png" alt="logoJRBurger">
-            <span id="close" class="material-symbols-outlined" onclick="clickMenu()">close</span>
-            <span id="burger" class="material-symbols-outlined" onclick="clickMenu()">menu</span>
+    <div class="aviso-demo" role="note">
+        <strong>Site de demonstração</strong> · Todos os dados são fictícios e nenhum pedido é enviado de verdade.
+    </div>
+
+    <header class="topo">
+        <div class="container topo-conteudo">
+            <a href="index.html" class="logo" aria-label="JR Burger - página inicial">
+                <img src="images/logo_cabecalho.png" alt="JR Burger Delivery" width="302" height="118">
+            </a>
+            <nav id="menu" class="menu" aria-label="Navegação principal">
+                <a href="index.html">Início</a>
+                <a href="cardapio.html">Cardápio</a>
+                <a href="contatos.html">Contato</a>
+                <a href="pedidos.html" class="menu-pedido">Meu pedido <span class="contador" data-contador-carrinho hidden>0</span></a>
+            </nav>
+            <a href="pedidos.html" class="carrinho-mobile" aria-label="Meu pedido">
+                <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM7.2 14h9.9c.8 0 1.4-.4 1.8-1.1L22 6H5.2L4.3 4H1v2h2l3.6 7.6L5.2 16c-.7 1.3.3 3 1.8 3h12v-2H7l1.1-2h-.9Z"/></svg>
+                <span class="contador" data-contador-carrinho hidden>0</span>
+            </a>
+            <button type="button" id="menuBtn" class="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+                <span></span><span></span><span></span>
+            </button>
         </div>
-        <menu id="menu">
-            <ul>
-                <li><a href="index.html" target="_self">HOME</a></li>
-                <li><a href="cardapio.html" target="_self">CARDÁPIO</a></li>
-                <li><a href="contatos.html" target="_self">CONTATO</a></li>
-                <li><a href="pedidos.html" target="_self">FAÇA SEU PEDIDO</a></li>
-            </ul>
-        </menu>
     </header>
+
     <main>
-        <h2 id="promocao">VEJA AS NOSSAS OFERTAS!</h2>
-        <div class="carousel">
-            <span class="material-symbols-outlined arrow prev" onclick="moveSlide(-1)">arrow_back_ios</span>    
-            <div class="carousel-inner">
-                <img src="images/oferta_inaug.png" alt="oferta_inaug" class="slide active">
-                <img src="images/smash_duplo.png" alt="smash_duplo" class="slide">
-                <img src="images/smash_triplo.png" alt="smash_triplo" class="slide">
+        <section class="hero">
+            <div class="carrossel" data-carrossel aria-roledescription="carrossel" aria-label="Destaques da casa">
+                <img src="images/1.jpg" alt="Smash burger com bacon e cheddar" class="slide ativo">
+                <img src="images/2.jpg" alt="JR Burger Doritos" class="slide" loading="lazy">
+                <img src="images/3.jpg" alt="Smash Duplo JR" class="slide" loading="lazy">
+                <img src="images/4.jpg" alt="Smash Salad" class="slide" loading="lazy">
             </div>
-            <span class="material-symbols-outlined arrow next" onclick="moveSlide(1)">arrow_forward_ios</span>
-        </div>
-        <div class="social">
-            <h4>Encontre-nos em nossas redes!</h4>
-            <a href="https://www.instagram.com/jrburgersanta.f/" target="_blank" class="social" id="insta"><img src="images/Instagram-Icon.png" alt="logo insta"></a>
-            <a href="https://wa.me/554184416522" class="social" id="whats" target="_blank"><img src="images/whats_icon.png" alt="logo whats"></a>
-            <a href="https://www.ifood.com.br/delivery/curitiba-pr/jr-burger-butiatuvinha/5a3ad9b8-fe13-47f8-b7d3-bf55c61e5cbf?UTM_Medium=share" class="social" id="ifood" target="_blank"><img src="images/ifood_icon.png" alt="logo ifood"></a>
-        </div>
-      <footer>
-        <a href="https://www.facebook.com/thayghethy.souzadossantos.5" target="_blank">Thayghethy Souza</a><p> - 2024 - Todos os direitos reservados</p>
-      </footer>
+            <div class="container hero-texto">
+                <span class="selo">Smash burgers artesanais</span>
+                <h1>Hambúrguer de verdade,<br>sabor de verdade.</h1>
+                <p>Peça online e receba quentinho em casa em <span data-loja="tempoEntrega"></span>.</p>
+                <div class="hero-botoes">
+                    <a href="cardapio.html" class="btn btn-grande">Ver cardápio</a>
+                    <a href="pedidos.html" class="btn btn-grande btn-contorno">Fazer pedido</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao container">
+            <h2 class="titulo-secao">Veja as nossas ofertas!</h2>
+            <div class="ofertas" data-carrossel-ofertas>
+                <div class="ofertas-trilho">
+                    <img src="images/oferta_inaug.jpg" alt="Oferta de inauguração: 2 Smash Duplo, fritas com cheddar e bacon e 2 Coca-Cola por R$ 84,90" loading="lazy">
+                    <img src="images/smash_duplo.jpg" alt="Smash Duplo JR por R$ 29,99" loading="lazy">
+                    <img src="images/smash_triplo.jpg" alt="Smash Triplo Bacon por R$ 39,90" loading="lazy">
+                    <img src="images/burger_doritos.jpg" alt="JR Burger Doritos por R$ 35,90" loading="lazy">
+                    <img src="images/batata_crinkler.jpg" alt="Batata Crinkle 300g com cheddar e bacon por R$ 25,90" loading="lazy">
+                    <img src="images/smash_salad.jpg" alt="Smash Salad por R$ 20,00" loading="lazy">
+                </div>
+                <button type="button" class="seta seta-anterior" aria-label="Oferta anterior">&#10094;</button>
+                <button type="button" class="seta seta-proxima" aria-label="Próxima oferta">&#10095;</button>
+            </div>
+        </section>
+
+        <section class="secao container">
+            <h2 class="titulo-secao">Os mais pedidos</h2>
+            <div class="grade-produtos" id="destaques"></div>
+            <p class="centro"><a href="cardapio.html" class="btn btn-escuro">Ver cardápio completo</a></p>
+        </section>
+
+        <section class="secao secao-escura">
+            <div class="container">
+                <h2 class="titulo-secao">Como funciona</h2>
+                <ol class="passos">
+                    <li><span>1</span><h3>Escolha</h3><p>Monte seu pedido pelo cardápio online.</p></li>
+                    <li><span>2</span><h3>Informe a entrega</h3><p>Preencha endereço e forma de pagamento.</p></li>
+                    <li><span>3</span><h3>Acompanhe</h3><p>Veja o status do pedido até chegar na sua casa.</p></li>
+                </ol>
+            </div>
+        </section>
     </main>
+
+    <footer class="rodape">
+        <div class="container rodape-conteudo">
+            <img src="images/logo_cabecalho.png" alt="JR Burger Delivery" width="151" height="59" class="rodape-logo">
+            <div>
+                <p data-loja="endereco"></p>
+                <p><span data-loja="telefone"></span> · <span data-loja="email"></span></p>
+            </div>
+            <div class="redes">
+                <a href="#" data-demo aria-label="Instagram (fictício)"><img src="images/Instagram-Icon.png" alt="" width="40" height="40"></a>
+                <a href="#" data-demo aria-label="WhatsApp (fictício)"><img src="images/whats_icon.png" alt="" width="40" height="40"></a>
+                <a href="#" data-demo aria-label="iFood (fictício)"><img src="images/ifood_icon.png" alt="" width="40" height="40"></a>
+            </div>
+        </div>
+        <p class="rodape-credito">
+            Site de demonstração com dados fictícios · Desenvolvido por
+            <a href="https://github.com/Thayghethy" target="_blank" rel="noopener noreferrer">Thayghethy Souza</a>
+        </p>
+    </footer>
+
+    <script src="js/dados.js"></script>
+    <script src="js/app.js"></script>
     <script>
-        function clickMenu() {
-            var menu = document.getElementById('menu');
-            var burgerIcon = document.getElementById('burger');
-            var closeIcon = document.getElementById('close');
-            
-            menu.classList.toggle('open');
+        // Destaques vindos da lista de produtos
+        const destaques = document.getElementById('destaques');
+        PRODUTOS.filter((p) => p.destaque).forEach((p) => destaques.appendChild(cardProduto(p)));
 
-            if (menu.classList.contains('open')) {
-                burgerIcon.style.display = 'none';
-                closeIcon.style.display = 'block';
-            } else {
-                burgerIcon.style.display = 'block';
-                closeIcon.style.display = 'none';
-            }
+        // Carrossel do topo (troca sozinho)
+        const slides = document.querySelectorAll('[data-carrossel] .slide');
+        let atual = 0;
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            setInterval(() => {
+                slides[atual].classList.remove('ativo');
+                atual = (atual + 1) % slides.length;
+                slides[atual].classList.add('ativo');
+            }, 4000);
         }
 
-        let currentSlide = 0;
-        const slides = document.querySelectorAll('.slide');
-        const totalSlides = slides.length;
-
-        function moveSlide(direction) {
-            
-            slides[currentSlide].classList.remove('active');
-
-            
-            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
-
-            
-            slides[currentSlide].classList.add('active');
-        }
-
-        function autoSlide() {
-            moveSlide(1);
-        }
-
-        
-        setInterval(autoSlide, 2500);
+        // Ofertas: rolagem com as setas
+        const trilho = document.querySelector('.ofertas-trilho');
+        const passo = () => trilho.clientWidth * 0.9;
+        document.querySelector('.seta-anterior').addEventListener('click', () => trilho.scrollBy({ left: -passo(), behavior: 'smooth' }));
+        document.querySelector('.seta-proxima').addEventListener('click', () => trilho.scrollBy({ left: passo(), behavior: 'smooth' }));
     </script>
 </body>
 </html>
